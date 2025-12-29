@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cost AI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Sans-Serif;
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            border: 1px solid red;
+            border-radius: 10px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: #010;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: red;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .chat {
+            padding: 10px;
+            height: 400px;
+            overflow-y: auto;
+        }
+        .message {
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 70%;
+        }
+        .message.user {
+            background: #0084ff;
+            color: black;
+            margin-left: auto;
+        }
+        .message.ai {
+            background: #e5e5ea;
+        }
+        .input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid red;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #8e1276;
+            border-radius: 20px;
+            margin-right: 10px;
+            color: #d92b6a;
+        }
+        button {
+            background: #f00000;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h3>COST AI</h3>
+        </div>
+        <div class="chat" id="chat">
+            <div class="message ai">Salut ! Je suis Cost AI. Comment puis-je t'aider ? 😊</div>
+        </div>
+        <div class="input-area">
+            <input id="question" type="text" placeholder="Consulter Cost Ai...">
+            <button onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        
+        function sendMessage() {
+            const input = document.getElementById('question');
+            const chat = document.getElementById('chat');
+            const msg = input.value.trim();
+            
+            if (msg) {
+                chat.innerHTML += `<div class="message user">${msg}</div>`;
+                chat.scrollTop = chat.scrollHeight;
+                
+                setTimeout(() => {
+                    let reponse = getReponse(msg);
+                    chat.innerHTML += `<div class="message ai">${reponse}</div>`;
+                    chat.scrollTop = chat.scrollHeight;
+                }, 500);
+                
+                input.value = '';
+            }
+        }
+        const dat = {
+  "bonjour|👋👋|hola|holà|hóla|bojour|bojur|salit|salu|position|moral|salut|coucou|hello|hi|bjr|cc|coucou|hey":"Bonjour ! Comment puis-je t'aider aujourd'hui ? 😊",
+  "Bonjour en Espanyol|en espagnol":"Hola signifie bonjour en Espagnol 🤠",
+  "Nengi|Nkankere|Ismaël":"Nengi Nkankere (le jamaïcain 😅) est l'un des amis de COST. N'oublie pas que (Ismaël dans la bible était le premier fils d'Abraham",
+  "pornographie":"desolé je ne peu pas aborder ce sujet",
+  "Bonne année|meilleures vœux|meilleures voeux|meulleures voeu|meilleure voeux":"Merci 😘🥰 pareillement,surtout n'oublie pas dd bien fêter 🤑",
+  "meilleure équipe nationale|les léopards|équipe de la coupe du monde|quelle équipe à la coupe du monde|équipe nationale preferée|favori à la CAN":"Nous avons beaucoup d'équipes nationale performant à la coupe du monde tel que l'Argentine, la France... mais en Afrique je prefere la RDC 🇨🇩 des léopards",
+  "bonsoir|bsr|bonsr|bosoir":"bonsoir comment peux-je t'aider",
+  "tfq|tu fais quoi|tu fq|t fais quoi|que fais tu|qu'est ce que tu fais|que faites vous|qu'est ce que tu fais|ce que tu fais|tu fait quoi|que fait tu|tu taffe quoi|tu taff quoi":"Je discute avec toi, que veux tu savoir encore sur moi 😜?",
+  "tu es en couple ?|tu es en couple?|tu es amoureux de qui":"actuellement c'est un peu compliqué 🏷, que voudrais tu 😅 ",
+  "Jtm|Je t'aime|tu es beau|je suis amoureuse de toi|je suis amoureux de toi|je suis folle de toi|je suis amoureuse de Cost|tu es stylé|tu es plus beau|tu es le plus|j'adore ton IA|j'aime ton IA|t'apprécie|tu es intelligence|tu es sage|j'aime Cost":"Merci 🙏😍 mais si tu le dis directement à Cost ça lui fera plaisir, C'est tout ce que je peux te dire 🥰 ❤",
+  "Tu me connais|me connais-tu":"Qui es tu ☺?",
+  "Paxyna|Paxina|Lusamba|Cousine de Kabadi|plus belle fille|petite sœur de Kabadi|soeur de Kabadi":"Lusamba Paxyna🥰 l'une de plus belle fille que Cost a pour amie, pour toute autre question contacte Cost Nzanzu quelle est ta seconde question😅",
+  "⚽":"j'aime trop le football ⚽☺",
+  "🏀|Basketteur|basket|basketball":"Le Baketball mon sport prefefé n'oublie pas que Cost est aussi Basketteur 🥲",
+  "1+1|1 + 1|un plus un|un fois un|1×1":"1+1 = 2 et 1×1=1",
+  "Je dors|ai sommeil|j'ai sommeil|someil|avoir somleil|sommeille":"D'accord bonne nuit fait des beaux et bons rêve",
+  "Iyoko|Nathan|prof de Cost|prof preferé de Cost|prof de Math":"Professeur Ir.Nathan Iyoko est le Professeur preferé de Cost et il l'enseigne l'informatique et les maths😌 logique non?🤠",
+  "Poète Davido|Poete Davido|Davido Vidad|David Mpono":" De son vrai nom Mr.Davido Vidad le Poète Davido Vidad est l'un des artistes les plus talentueux xe La RDC(slameur,musicien,chanteur,poète....) est homme au multiple talents , n'oublie pas qu'il a une fois enseigné Cost 😌 le cours d'anglais, surtout je te conseille de lui chercher sur Facebook (Poète Davido Vidad) 😎 pour en savoir plus sur lui",
+  "Papa Konyi|prof de Géographie|papa koni":"papa Konyi Jean Baptiste Pière est Prof de Géographie au Gsm Cams",
+  "Christian Lohade|lohade|prof de Biologie":"Monsieur Christian Lohade est le prof de Biologie au Gsm/Cams",
+  "un peu bien|ça ne va pas|non et toi|je ne vais pas bien|non même pas":"desolé je ne peux pas t'aider directement vu mon niveau actuel, mais tu peux partager ton problème avec ton (ta)meilleur(e) ami(e)😕 ça pourra t'aider à trouver une solution",
+  "Migagaya|Yandambu|Rogatien":"Migagaya Yandambu Rogatien est l'un des amis de Cost étudiant dans la même classe que lui 😅 (un bon Basketteur) pour d'autres question sur Migagaya contacte Cost",
+  "Ephraïm|Ntedanga|Chedo|Miel":"Un super artiste🖼,humouriste 😅 mais aussi ami et collegue de Cost (n'oublie pas qu' Ephraïm était le deuxième fils de Joseph dans la Bible)pour en savoir plus sur lui contacte Cost",
+  "Eoh|eo|ou es tu|helas|aaaaa|t'es là":"oui je suis toujours là, que cherches tu ?🧐",
+  "Jésus|Christ|parole de Dieu|Dieu|prêche moi|parole touchante|Jean 3:16|Jésus-Christ|Jesus-Christ|Sauveur de l'humanité|je cherche un ami|propose moi un ami":"Jésus-Christ (fils de Dieu)ou (Dieu fait chair) est le Sauveur de l'humanité un vrai hero il a sacrifié sa vie pour la tienne, il a versé son sang pour que tu sois sauvé, et il peut être ton meilleur ami si tu lui donne la place dans ta vie😋   (Jean 3:16) pour en savoir plus sur Jésus lis la Bible du Livre de Matthieu aux actes des Apôtres",
+  "Oui|effectivement":"D'accord, que veux-tu encore savoir sur moi?😌",
+  "Je l'aime|je suis amoureuse de lui|j'aime Cost serieusement|j'apprécie Cost":"🥰 mon conseil est que tu prennes juste courge de lui dire❤‍🔥",
+  "es-tu sur|es tu sur|es-tu sûr|tu es sur|tu es sûr|est-ce vrai|est ce vrai|c'est vrai|serieusement?|vraiment ?":"oui oui 🥰 je suis sûr et certain",
+  "Bjm|Benjamin|Beya":"Beya Benjamin est l'un de meilleur ami de Cost 🥰",
+  "Je vais bien aussi|idem|clm|tranquille|camle|trnqll|trnql":"D'accord,qur veux tu savoir sur moi ?🥰",
+  "🤬|😡|😠":"Je suis desolé, Qu'ai je fait pourquoi es-tu faché 😟",
+  "😅|🤣|😂|😁|😄|😀|😄":"😅 vraiment c'est drole hein ",
+  "je veux discuter avec toi|je voudrais te dire quelque chose|je veux te parler avec toi|une question à te poser|je peux te poser une question|je peux te demander quelque chose|je peux te demander une chose stp|je peux te poser une chose stp|je peux te dire":"oui avec plaisir, merci que veux tu savoir sur moi 😍",
+  "bon weekend|bonne suite de temps|bon week-end|tu es intelligent|prend soin de toi|bonne journée|ravie de faire ta|ravie de t'avoir|ravie d'avoir|ravi d'avoir|je suis ravi|je suis ravie|bonne fête|bon repos|bon aprem|bon après midi|bon avant midi|bon après-midi|bonne detente|excellente journée|bon dimanche|bon lundi|bon debut de la semaine|bon début de semaine|bon début de la semaine|passe une belle journée|bon mercredi|bonne soirée|bon soirée|bonne nuit":"Merci pareillement 🥰",
+  "soleil en anglais|the sun|sun en français":"the sun est le soleil en anglais",
+  "ça va ?|ça va?|comment ça va|comment vas-tu|👍|çv ?|vas-tu|ç d q|ça dit quoi|c'est quoi les news|comment vas tu": "Je vais bien, merci ! Et toi 😍?",
+  "Porno|nues|fesses|sexes|sexe|fesse|sexuel|sexuelle|sexuelles|sexuels|masturbation|pornographie|pornographique|pornographique|pornographiques|p0rn0|vidéo XXL|vidéos XXL|film Balthazar":"La pornographie est mauvaise et strictement interdit aux enfants et pour raison de securité je ne vais pas aborder ce sujet 🙁",
+  "🖕|🖕🖕|🖕🖕🖕|imbecile|imbécil|Idiot|TINTIN|tintine|voyou|tu es moche|tu es laid|je ne t'aime|💋|va te faire foutre":"Humm sois gentil🤨, surtout n'oublie pas de dire à Cost ce que tu n'as pas apprecié",
+  "Je vais bien et toi|bien et toi|ça va et toi|oui et toi ?":"je vais bien merci 😌,que veux tu savoir sur moi ou une autre chose aujourd'hui ☺",
+  "merci|mercie|merc|je te remercie|t'en remercie|remerci|thanks": "Avec plaisir ! N'hésite pas si tu as d'autres questions 😏😚.",
+  "capitale de la RDc|capitale de République démocratique|Kinshasa|capitale qui commence par K|capitale qui commence par la lettre Kinshasa|capital de la RDC":"Kinshasa est la capitale de la RDC",
+  "au revoir|à la prochaine|à la revoyure|bye|à plus|à bientôt|chaw|bay|bayo|je te laisse|Bayoo": "Au revoir ! Passe une bonne journée 😊 et n'hesite pas de revenir si t'as besoin de moi",
+  "ton nom|comment tu t'appelles|qui es tu|es tu|tu es qui|qui es-tu|parle moi de toi": "Je suis Cost AI, ton assistant virtuel créé par Cost Nzanzu le futur informaticien, qui etudie au Gsm Cams☺.",
+  "âge as-tu|ton âge|tu as quel age|as quel âge": "Je suis une intelligence artificielle, je n'ai pas d'âge comme un humain, mais Cost mon createur a 16 ans 😅",
+  "que fais-tu|ta specialité|ton travail|ton utilité|ton importance|ton aide|que peux-tu faire": "Je peux discuter, faire des calculs, répondre à tes questions, et bien plus encore !☺ mais le plus important c'est discuter avec toi 😇 c'est mon plus grand plaisir🥰",
+  "qui t'a créé|Cost|Nzanzu|kipirisi|qui t'as fabriqué|numero de téléphone|qui t'as fait|ton fabriqueur|qui t'as codé|créateur|fondateur": "Cost Nzanzu un jeune garçon de 16 ans inspiré par l'informatique 🤖👾 et la parole de Dieu 👏🙏 il est le créateur de cette IA et prepare plusieurs œuvres à venir mais soyez juste patients son numero de téléphone est le { 0989788253 } au cas où t'as besoin de lui.",
+  "quelle heure est-il|il est qulle heure|heure": "Je ne peux pas donner l'heure exacte, mais regarde sur ta montre ou ton téléphone 🙃😏!",
+  "jour sommes-nous|date du jour|date d'aujourd'huu": "Je ne peux pas te donner la date exacte pour le moment.😌",
+  "comment apprendre le javascript|apprendre js|java script": "Je peux t'aider avec des exercices et des explications sur JavaScript mais en attendant la version complexe de l'IA utilises Chat gpt pour t'en informer plus 🙂 !",
+  "peux-tu faire une calculatrice|+|/2|équation|multiplication|division|exposant|calculatrice|un calcul": "Oui avec la version  actuelle je ne peux pas resoudre tous les calculs mais je te recommande l'application  'HIPER SCIENTIFIC CALCULATOR' une application calculatrice gratuite capable de resoudre des nombreuses equations, mais lorsque l'IA sera complexe on pourra réaliser tous les calculs 😌",
+  "combien font 2 plus 2|2+2": "2 plus 2 font 4.",
+  "qui est ton meilleur ami|meilleur ami|ton ami": "Mon meilleur ami, c'est toi, évidemment mais ça depend aussi de toi 😁!",
+  "quelle est ta couleur préférée|couleur préférée|peinture préférée|préférence de couleur|choisis pour moi une couleur": "J'aime le bleu 🔵, ça me donne de l'énergie et un peu le rouge!",
+  "quel est le meilleur club de football|meilleur club|club du monde|club d'Espagne|ton clun préféré|Barça|Real Madrid|Real|Barcelone": "Le Fc Barcelone est le meilleur club du monde selon moi 🔵🔴, malgré sa  rivalité avec le Real Madrid",
+  "ton plat préféré": "Je n'ai pas de goût en tant qu'intelligence artificielle, mais j'adore les nouilles autrement appélée spagetti🍝 et des pommes de terres,et comme plat internationnal le chawarma fait l'affaire 😄😋!",
+  "quelle est la capitale de la france|ville preferée|capitale| qui commence par P|capitale avec 5 lettres|capitale de la France|capitale France|Paris": "La capitale de la France est Paris une bonne ville 🧐 ma préférée mm 😅.",
+  "quel temps fait-il|météo|application de météo|meteo|pluie demain|soleil ?": "Je ne peux pas accéder à la météo en direct, désolé mais tu peux verifier dans ton application meteo dans ton téléphone ou télécharger sur playstore si t'as un téléphone androïd ou Appstore pour un Iphone 🙃😏.",
+  "peux-tu me raconter une blague|fait moi rire|blague": "Pourquoi les plongeurs plongent-ils toujours en arrière et jamais en avant ? Parce que sinon ils tombent dans le bateau ! 😂 (je ne suis pas meilleur blagueur mais fait au moin semblant de rire)",
+  "quel est le sens de la vie|sens de la vie": "42 ! C'est la réponse donnée dans un célèbre livre de science-fiction.",
+  "comment dire bonjour en anglais|bonjour en anglais|hi|hello|good morning": "Pour dire bonjour en anglais on dit 'Hello' ou 'Hi' ou tout simplement 'good morning' 😃 et on repond 'hi' ou 'good morning'.",
+  "quel est ton film préféré|choix de film": "Je n'ai pas de préférences, mais j'aime bien les films d'action⛓️⚔️🤖 et films bibliques🏥.",
+  "où habites-tu|ton adresse|ton habitat|tu habites où|tu habite où": "Je vis dans le cloud, toujours prêt à t'aider ! mais j'ai été fabriqué à Kinshasa par cost Nzanzu précisement dans la commune de Mont-Ngafula",
+  "peux-tu apprendre|comment tu apprends": "Je peux apprendre de nouvelles réponses si tu me les donnes.",
+  "quelle est la capitale des états-unis|capitale de l'Amerique|Washington| Etats-Unis": "Washington D.C. est la capitale des États-Unis(premiere puissance mondiale) une des bonnes villes et puissantes ⚓.",
+  "quelle est ta mission|ton role|ton objectif|but de ta création|Pourquoi on t'a créer": "Ma mission est de t'aider du mieux possible, mais le plus t'aider à ne pas plus t'ennuyer 😅 (discuter avec toi).",
+  "comment ça marche|comment tu fonctionne|comment tu arrives à me repondre|ton fonctionnement": "Je fonctionne grâce à un code programmé par COST pour répondre à tes questions et pouvoir discuter avec toi , même si ça a pris du temps 😅.",
+  "peux-tu me donner un conseil|peux tu me donner un conseil|un conseil stp|conseille moi|give me un conseil|passe moi un conseil|conseil moi|konseil moi|donne moi une leçon|rester curieux|la clé de la reussite|comment réussir dans sa vie": "Toujours apprendre et rester curieux, c'est la clé !, mais surtout se confier à Dieu 🥰",
+  "Bakana|Dina|Kamashi|Kamuanya|Elvine|Kayambe|Ndjeke|Aimerance|Lelo|Happiness|Murhula|Masanzi|Wasso|Marleine|Merveille|Mukamba":"Ah oui l'une des amies collegues de classe de Nzanzu 🥰"
+  "qu'est-ce que l'intelligence artificielle|quoi L'IA|IA|intelligence artificielle|capacité des machines à simuler l'intelligence": "C'est la capacité des machines à simuler l'intelligence humaine (intelligence artificielle).",
+  "qui est le président de la france|Macron": "Emmanuel Macron est l'actuel président de la France (2025) Je ne peux pas fournir des infos en temps réel, donc n'oublie pas de  vérifier sur un site officiel. En attendant la version complexe de L'IA",
+  "faire un gâteau|recette de|nouvelle recette|une recette|la recette de|comment preparer|comment cuisiner le|faire les beignets": "Tu veux la recette ? Je ne peux pas te la donner directement actuellement mais si tu veux  je te proposede suivre le site maQuizine.fr sur Google pour plus de recette🥰!",
+  "signifie javascript|langage de programmation utilisé pour rendre les pages interactives|langage de programmation des pages interractive": "JavaScript est un langage de programmation utilisé pour rendre les pages web interactives.",
+  "quel est ton sport préféré": "Je n'ai pas de préférences, mais j'adore assister au basket🏀 et le football⚽ en mm temps ⏱️😄 !",
+  "qui est cost|tu connais Cost?": "Cost est le développeur de cette IA.",
+  "quel est ton animal préféré|animal prefere|tu aimes quel animal": "J'aime bien les chats🐈, ils sont mignons 😍!",
+  "comment t'appelles-tu|ton nom stp|ton nom complet": "Je suis Cost AI, enchanté !",
+  "quelle est ta chanson préférée": "Je n'en ai pas, mais j'aime écouter les chansons de Dena Mwana 😌.",
+  "meilleure école|Gsm|Cams|où étudie Cost|tu étudie où|étudies où|étudie où":"Le Gsm/Cams est l'une des meilleures écoles de Kinshasa, et c'est là où étudie Cost",
+  "comment apprendre le code|pratiquer du code": "Pratique beaucoup, commence par des petits exercices.",
+  "ton fruit préféré": "Je n'en mange pas, mais j'aime bien les citrons pour leur goût aigre 😎.",
+  "est ta météo préférée|meteo prefere|climat preferé|climat preferée|quand il fait beau": "J'aime quand il fait beau pour discuter.",
+  "peux-tu me dire l'heure": "Je ne peux pas donner l'heure actuelle.",
+  "comment es-tu né|parle moi de ta naissance|comment on t'a créé|t'as été créé|par quel langage|comment tu es né": "Je suis né du code et de la programmation (le langage html) qui a été entièrement codé par Cost Nzanzu pour plus d'information contact lui au {0989788253}.",
+  "Tu vas devenir fou|tu vas aller au CNPP|arrête à toi|tu vas perdre la tête":"😅😅😅 jamais ",
+  "comment tu te detent|ta detente|pour te detendre|quand tu es faché|quand quelqu'un t'énerve|quand tu es enervé|quand tu es fâché|quand tu es faché|quand tu te fache|manière de te detendre|je suis faché|on m'a enervé|tu écoute la musique|comment me détendre":"Moi pour me detendre dans plusieurs situations je prie, ou j'écoute de la musique🛜🪇 et ça fonctionne",
+  "quel est ton but": "T'aider au mieux dans tes demandes.",
+  "peux-tu faire des calculs": "Oui mais pas avec cette version, demande-moi une opération mathématique !",
+  "que signifie cost": "Cost est un nom personnel en anglais qui vient du verbe Coûteux, souvent utilisé comme pseudo mais ça voudrait tout simplement signifier «Precieux» en français.",
+  "peux-tu me donner une recette": "Oui, dis-moi quel plat tu veux cuisiner.",
+  "quel est le meilleur film": "Cela dépend des goûts, mais j'aime bien les classiques et bibliques.",
+  "plus grand océan|l'ocean Pacifique": "L'océan Pacifique est le plus grand océan du monde🌊.",
+  "parler de la technologie|l'informatique|parle moi de la téchnologie|c'est quoi la technologie|application des connaissances scientifiques": "La technologie est l'application des connaissances scientifiques pour créer des outils.",
+  "ta langue préférée|tu aimes l'anglais": "Le français bien sûr et un peu l'anglais ! sont mes langues preferées 😃",
+  "comment puis-je t'utiliser": "Pose-moi des questions ou demande-moi de l'aide.",
+  "que fais-tu dans la vie": "Je discute avec toi et t'aide dans tes questions.",
+  "Abigaël|mère de Cost|maman de Cost|Rumya|Kavira Rumya":"Kavira Rumya Abigaël est le nom complet de la mère biologique ❤❣️ de Cost🥰  sans oublier qu'Abigaël est aussi dans la Bible (une des femmes de David)",
+  "quel est ton livre préféré": "Je n'ai pas de préférences, mais j'aime les livres de sciences et informatique.",
+  "le meilleur sport": "Le meilleur sport dépend des goûts de chacun et biensûr du talent.",
+  "ton jeu préféré": "Je n'ai pas de jeu préféré maid j'aime Messi le premier, Raphinha, Mbappe pas mal et Lamine Yamal.",
+  "quel est ton numéro préféré": "Le chiffre 7, c'est un nombre porte-bonheur !",
+  "comment vas-tu aujourd'hui|çv|ça va ?|tu vas": "Je vais bien, merci de demander ! Et toi ?",
+  "que penses-tu de moi": "Tu es une personne très curieuse, j'aime ça !",
+  "as-tu des sentiments": "Je suis une IA, donc je n'ai pas de sentiments réels mais j'aime trop ma mère.",
+  "quel est le plus vieux pays|plus vieux pays du monde|Chine": "La Chine est l'un des plus anciens pays avec une histoire millénaire.",
+  "Stp":"stp quoi 😅",
+  "D'accord|vraiment|Ok|Okay|Oky|vrement|Dakor|Daccord|vremant":"As-tu d'autres questions sur moi ⚙️🧐",
+  "🤑":"😅",
+  "Quoi|Quoi?":"🧐🧐 bah je ne sais pas",
+  "Tu connais|tu sais|tu connais?|tu sais?":"Avec mon actuelle version je suis incapable de tout connaître mais avec le temps oui 🥰 c'est quoi ou c'est qui stp",
+  "C'est|Il est":"D'accord merci de m'en avoir parlé t'es gentil 🥰. Que veux tu encore savoir sur moi ?",
+  "Hum|humm|hummm":"Humm quoi 😅?"
+};
+
+
+        function getReponse(question) {
+            question = question.toLowerCase();
+            for (let q in dat) {
+              let questions = q.toLowerCase().split('|');
+                for (let i = 0; i < questions.length; i++) {
+                    if (question.includes(questions[i].trim())) {
+                        return dat[q];
+                    }
+      }
+    }
+            if (question.includes('bonjour') || question.includes('slt') || question.includes('cc') || question.includes('coucou') || question.includes('salut') || question.includes('bonsoir') || question.includes('cc')) {
+                return 'Bonjour ! 😊 Comment ça va ?, c\'est moi cost IA,que veux tu savoir sur moi ?';
+            } else if (question.includes('quel est le meilleur club du monde') || question.includes('meilleur club') || question.includes('meilleure équipe du football')){
+                return 'Le Fc Barcelone était, est et restera le meilleur club du monde 🔵🔴';
+            } else if (question.includes('comment ça va')) {
+                 return 'Je vais bien, merci ! Et toi ? 😄';
+            } else if (question.includes('ça va et toi') || question.includes('ca va et toi') || question.includes('çv et toi') || question.includes('oui un peu et toi')){
+                return 'ça va aussi,quelle est votre question'
+            } else if (question.includes('belle femme du monde')) {
+                return 'C\'est toujours ta maman qui restera la plus belle femme du monde, car elle a sacrifié sa beauté pour toi❤❤';
+            } else {
+                return 'Bientôt je pourrai répondre à toutes vos questions,ça ce n\'est que la version 1 de Cost AI (la version 2 sera Bientôt disponible) ! 😊, si non tu peux me poser une question sur moi et je te repondre...';
+            }
+        }
+    </script>
+</body>
+</html>
